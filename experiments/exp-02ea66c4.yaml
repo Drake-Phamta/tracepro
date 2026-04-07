@@ -1,0 +1,103 @@
+config:
+  experiment_id: exp-02ea66c4
+  branch: barcode_core
+  customer_id: demo-customer
+  dataset_name: hardcase_benchmark
+  dataset_version: 1.0.0
+  training_config:
+    grayscale: true
+    denoise: true
+    threshold: null
+    resize_max_dim: null
+  decoder_backend: enhanced
+  notes: ''
+  created_at: '2026-03-22T03:46:02.833179'
+baseline_model_id: baseline-enhanced-v1
+tuned_model_id: model-a184b40e
+before_metrics:
+  decode_rate: 0.9166666666666666
+  accuracy: 0.9166666666666666
+  ok_rate: 0.9166666666666666
+  avg_latency_ms: 4.21625
+  p95_latency_ms: 22.94
+  total_samples: 24
+  category_breakdown:
+    damaged: 0.3333333333333333
+    clean: 1.0
+    blur: 1.0
+    glare: 1.0
+    low_contrast: 1.0
+    perspective: 1.0
+    tiny: 1.0
+    noise: 1.0
+after_metrics:
+  decode_rate: 0.9166666666666666
+  accuracy: 0.9166666666666666
+  ok_rate: 0.9166666666666666
+  avg_latency_ms: 4.484166666666667
+  p95_latency_ms: 23.25
+  total_samples: 24
+  category_breakdown:
+    damaged: 0.3333333333333333
+    clean: 1.0
+    blur: 1.0
+    glare: 1.0
+    low_contrast: 1.0
+    perspective: 1.0
+    tiny: 1.0
+    noise: 1.0
+improvement:
+  decode_rate_delta: 0.0
+  accuracy_delta: 0.0
+  ok_rate_delta: 0.0
+  latency_delta_ms: 0.26791666666666725
+  p95_latency_delta_ms: 0.3099999999999987
+  category_comparison:
+    blur:
+      baseline: 1.0
+      tuned: 1.0
+      delta: 0.0
+    clean:
+      baseline: 1.0
+      tuned: 1.0
+      delta: 0.0
+    damaged:
+      baseline: 0.3333
+      tuned: 0.3333
+      delta: 0.0
+    glare:
+      baseline: 1.0
+      tuned: 1.0
+      delta: 0.0
+    low_contrast:
+      baseline: 1.0
+      tuned: 1.0
+      delta: 0.0
+    noise:
+      baseline: 1.0
+      tuned: 1.0
+      delta: 0.0
+    perspective:
+      baseline: 1.0
+      tuned: 1.0
+      delta: 0.0
+    tiny:
+      baseline: 1.0
+      tuned: 1.0
+      delta: 0.0
+  improvements: []
+  regressions: []
+  categories_unchanged:
+  - glare
+  - clean
+  - tiny
+  - perspective
+  - low_contrast
+  - noise
+  - blur
+  - damaged
+artifact_paths:
+- output\demo-adaptation
+status: completed
+completed_at: '2026-03-22T03:46:02.833179'
+error: null

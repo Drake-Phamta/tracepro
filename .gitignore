@@ -1,0 +1,44 @@
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+
+# ── Virtual environment ──
+.venv/
+
+# ── Runtime outputs ──
+output/
+*.db
+
+# ── Lock file (regenerated with `uv sync`) ──
+uv.lock
+
+# ── Datasets (too large for git) ──
+datasets/real/
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*.code-workspace
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Test/cache ──
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ── Temp files ──
+_*.py
+tmp_*/

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trace Pro</title>
+  <meta name="description" content="Software-first industrial traceability platform for QR/DataMatrix inspection, benchmarking, and quality control">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>Trace Pro</h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Operate</div>
+        <a href="#/camera" class="nav-item active" id="nav-camera">
+          Camera
+          <span class="nav-badge camera-badge" id="nav-camera-status" style="display:none">●</span>
+        </a>
+        <a href="#/dashboard" class="nav-item" id="nav-dashboard">
+          Monitor
+        </a>
+
+        <div class="nav-section-title">Review</div>
+        <a href="#/results" class="nav-item" id="nav-results">
+          Log
+        </a>
+        <a href="#/ng-review" class="nav-item" id="nav-ng-review">
+          NG Queue
+          <span class="nav-badge ng-badge" id="nav-ng-count" style="display:none">0</span>
+        </a>
+
+        <div class="nav-section-title">Analytics</div>
+        <a href="#/benchmark" class="nav-item" id="nav-benchmark">
+          Benchmark
+        </a>
+
+        <div class="nav-section-title nav-admin-title">Admin</div>
+        <a href="#/settings" class="nav-item nav-admin-item" id="nav-settings">
+          Config
+        </a>
+        <a href="#/adaptation" class="nav-item nav-admin-item" id="nav-adaptation">
+          Adapt
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-badge" id="sidebar-profile-badge-container">
+          <span class="status-dot online"></span>
+          <div class="profile-info">
+            <span id="sidebar-profile-badge">default</span>
+            <span class="profile-detail" id="sidebar-decoder-badge">enhanced</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KPI Top Bar -->
+    <div class="kpi-topbar" id="kpi-topbar">
+      <div class="kpi-item kpi-system" id="kpi-system">
+        <span class="kpi-dot online"></span>
+        <span class="kpi-label">ONLINE</span>
+      </div>
+      <div class="kpi-item" id="kpi-read-rate">
+        <span class="kpi-value">—</span>
+        <span class="kpi-label">Read Rate</span>
+      </div>
+      <div class="kpi-item" id="kpi-total">
+        <span class="kpi-value">0</span>
+        <span class="kpi-label">Total Scans</span>
+      </div>
+      <div class="kpi-item" id="kpi-ok">
+        <span class="kpi-value">0</span>
+        <span class="kpi-label">OK</span>
+      </div>
+      <div class="kpi-item kpi-ng-highlight" id="kpi-ng">
+        <span class="kpi-value">0</span>
+        <span class="kpi-label">NG</span>
+      </div>
+
+    </div>
+
+    <!-- Persistent Camera Stream (survives SPA page navigation) -->
+    <div id="cam-persist" style="display:none;position:absolute;width:0;height:0;overflow:hidden">
+      <img id="persistent-cam-stream" class="cam2-stream-img" alt="Live Stream">
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="page-content">
+      <!-- Pages rendered here by JS router -->
+    </main>
+
+
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Packaging industry preset
+# Typical use: QR codes on product labels, cartons, pallets
+customer_id: "acme-packaging"
+use_case: "packaging"
+expected_code_types: ["QR", "DATAMATRIX"]
+roi_presets:
+  default:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  label_zone:
+    x: 100
+    y: 50
+    width: 400
+    height: 400
+preprocessing:
+  grayscale: true
+  resize_max_dim: 1024
+  denoise: false
+  threshold: null
+decision_rules:
+  require_decode_success: true
+  require_gt_match: false
+  min_confidence: 0.0
+export:
+  format: "json"
+  mes_endpoint: null
+  output_dir: "output/packaging"
+reporting:
+  include_per_sample: true
+  include_ng_gallery: true
+artifact_save:
+  save_raw: true
+  save_crops: true
+  save_ng_images: true

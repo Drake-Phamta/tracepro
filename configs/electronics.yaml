@@ -1,0 +1,36 @@
+# Electronics industry preset
+# Typical use: DataMatrix on PCBs, small QR on component trays
+customer_id: "circuit-electronics"
+use_case: "electronics"
+expected_code_types: ["DATAMATRIX", "QR"]
+roi_presets:
+  default:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  pcb_corner:
+    x: 20
+    y: 20
+    width: 200
+    height: 200
+preprocessing:
+  grayscale: true
+  resize_max_dim: 800
+  denoise: true
+  threshold: 128
+decision_rules:
+  require_decode_success: true
+  require_gt_match: false
+  min_confidence: 0.0
+export:
+  format: "json"
+  mes_endpoint: null
+  output_dir: "output/electronics"
+reporting:
+  include_per_sample: true
+  include_ng_gallery: true
+artifact_save:
+  save_raw: true
+  save_crops: true
+  save_ng_images: true

@@ -1,0 +1,58 @@
+version: 1.0.0
+models:
+- model_id: baseline-enhanced-v1
+  name: Enhanced Decoder Baseline
+  branch: barcode_core
+  version: 1.0.0
+  customer_id: baseline
+  description: Default EnhancedDecoder with 8-pass preprocessing. No customer calibration.
+  decoder_backend: enhanced
+  calibration_params: {}
+  metrics:
+    decode_rate: 0.0
+    accuracy: 0.0
+    ok_rate: 0.0
+    avg_latency_ms: 0.0
+    p95_latency_ms: 0.0
+    total_samples: 0
+    category_breakdown: {}
+  artifact_paths: []
+  created_at: '2026-03-22T03:36:24.645719'
+  tags:
+  - baseline
+  - default
+- model_id: model-a184b40e
+  name: demo-customer-calibrated
+  branch: barcode_core
+  version: 1.0.0
+  customer_id: demo-customer
+  description: 'Calibrated for demo-customer. Best params: {''grayscale'': True, ''denoise'':
+    True, ''threshold'': None, ''resize_max_dim'': None}'
+  decoder_backend: enhanced
+  calibration_params:
+    grayscale: true
+    denoise: true
+    threshold: null
+    resize_max_dim: null
+  metrics:
+    decode_rate: 0.9166666666666666
+    accuracy: 0.9166666666666666
+    ok_rate: 0.9166666666666666
+    avg_latency_ms: 4.484166666666667
+    p95_latency_ms: 23.25
+    total_samples: 24
+    category_breakdown:
+      damaged: 0.3333333333333333
+      clean: 1.0
+      blur: 1.0
+      glare: 1.0
+      low_contrast: 1.0
+      perspective: 1.0
+      tiny: 1.0
+      noise: 1.0
+  artifact_paths:
+  - output\demo-adaptation
+  created_at: '2026-03-22T03:46:02.831179'
+  tags:
+  - calibrated
+  - demo-customer

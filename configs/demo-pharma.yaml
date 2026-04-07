@@ -1,0 +1,30 @@
+customer_id: demo-pharma
+use_case: pharmaceutical
+expected_code_types:
+- QR
+- DATAMATRIX
+roi_presets:
+  default:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+preprocessing:
+  grayscale: true
+  resize_max_dim: 1024
+  denoise: false
+  threshold: null
+decision_rules:
+  require_decode_success: true
+  require_gt_match: false
+  min_confidence: 0.0
+export:
+  format: json
+  output_dir: output/demo-pharma
+reporting:
+  include_images: false
+  summary_format: text
+artifact_save:
+  save_raw: true
+  save_crops: true
+  save_ng: true

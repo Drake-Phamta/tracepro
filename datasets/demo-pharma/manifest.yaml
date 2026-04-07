@@ -1,0 +1,6 @@
+name: demo-pharma-dataset
+version: 1.0.0
+description: Dataset for demo-pharma (pharmaceutical)
+base_path: datasets\demo-pharma
+samples: []
+metadata: {}
